@@ -1,0 +1,8 @@
+type: jlr_dagster_demo.components.IcebergTableManagement
+
+attributes:
+  catalog_name: "jlr_lakehouse"
+  table_name: "vehicle.telemetry"
+  warehouse_path: "gs://jlr-data-lakehouse/warehouse"
+  demo_mode: true
+  asset_key: "iceberg_vehicle_lakehouse"

@@ -1,0 +1,9 @@
+type: jlr_dagster_demo.components.DbtVehicleAnalytics
+
+attributes:
+  dbt_project_dir: "dbt_jlr_analytics"
+  snowflake_account: "jlr-analytics"
+  snowflake_database: "JLR_ANALYTICS"
+  snowflake_schema: "VEHICLE_DATA"
+  snowflake_warehouse: "TRANSFORMING"
+  demo_mode: true

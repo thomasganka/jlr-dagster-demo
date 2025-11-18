@@ -1,0 +1,7 @@
+type: jlr_dagster_demo.components.DatabricksSparkTransformations
+
+attributes:
+  databricks_host: "https://jlr-analytics.cloud.databricks.com"
+  cluster_id: "1234-567890-abcdef12"
+  demo_mode: true
+  asset_key: "spark_vehicle_enrichment"

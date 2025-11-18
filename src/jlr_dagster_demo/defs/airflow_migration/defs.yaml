@@ -1,0 +1,6 @@
+type: jlr_dagster_demo.components.AirflowMigration
+
+attributes:
+  airflow_instance_name: "jlr_airflow"
+  webserver_url: "http://localhost:8080"
+  demo_mode: true

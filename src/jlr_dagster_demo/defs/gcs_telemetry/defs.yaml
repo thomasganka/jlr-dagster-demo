@@ -1,0 +1,7 @@
+type: jlr_dagster_demo.components.GcsVehicleTelemetryIngestion
+
+attributes:
+  bucket_name: "jlr-vehicle-telemetry-prod"
+  object_path: "telemetry/raw/vehicle_data.csv"
+  demo_mode: true
+  asset_key: "raw_vehicle_telemetry"

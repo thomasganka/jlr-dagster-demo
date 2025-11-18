@@ -1,0 +1,23 @@
+jlr_analytics:
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'mock') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'mock') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'mock') }}"
+      role: TRANSFORMER
+      database: JLR_ANALYTICS
+      warehouse: TRANSFORMING
+      schema: VEHICLE_DATA
+      threads: 4
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      database: JLR_ANALYTICS
+      warehouse: TRANSFORMING
+      schema: VEHICLE_DATA
+      threads: 8
+  target: dev

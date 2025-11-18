@@ -1,0 +1,8 @@
+type: jlr_dagster_demo.components.CloudRunOrchestration
+
+attributes:
+  project_id: "jlr-connected-vehicles"
+  cloud_run_service: "vehicle-ml-inference"
+  region: "us-central1"
+  demo_mode: true
+  asset_key: "cloud_run_ml_inference"

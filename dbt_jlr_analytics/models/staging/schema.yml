@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw vehicle telemetry data from Snowflake
+    database: JLR_ANALYTICS
+    schema: raw
+    tables:
+      - name: vehicle_telemetry
+        description: Raw telemetry readings from connected vehicles
+        columns:
+          - name: vin
+            description: Vehicle Identification Number (anonymized)
+            tests:
+              - not_null
+          - name: timestamp
+            description: Timestamp of telemetry reading
+            tests:
+              - not_null
+
+models:
+  - name: stg_vehicle_telemetry
+    description: Cleaned and typed vehicle telemetry data
+    columns:
+      - name: vin
+        description: Vehicle Identification Number
+        tests:
+          - not_null
+      - name: telemetry_timestamp
+        description: Timestamp of reading
+        tests:
+          - not_null
+      - name: engine_temp_celsius
+        description: Engine temperature in Celsius
+      - name: rpm
+        description: Engine RPM
+      - name: fuel_level_pct
+        description: Fuel level percentage
+      - name: battery_voltage
+        description: Battery voltage
+      - name: mileage_km
+        description: Vehicle mileage in kilometers

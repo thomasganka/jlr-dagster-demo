@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: fct_vehicle_daily_summary
+    description: Daily summary of vehicle telemetry for analytics and Power BI
+    columns:
+      - name: vin
+        description: Vehicle Identification Number
+        tests:
+          - not_null
+      - name: summary_date
+        description: Date of summary
+        tests:
+          - not_null
+      - name: reading_count
+        description: Number of telemetry readings for the day
+      - name: avg_engine_temp
+        description: Average engine temperature for the day
+      - name: high_temp_alert
+        description: Flag for high temperature alert (>100°C)
+      - name: low_battery_alert
+        description: Flag for low battery alert (<11.5V)
+      - name: daily_distance_km
+        description: Total distance traveled during the day
+
+  - name: fct_vehicle_analytics
+    description: Aggregated vehicle analytics metrics for all vehicles (replacement for vehicle_analytics_snowflake)
+    columns:
+      - name: vin
+        description: Vehicle Identification Number
+        tests:
+          - not_null
+          - unique
+      - name: avg_engine_temp
+        description: Average engine temperature across all readings
+      - name: max_engine_temp
+        description: Maximum engine temperature recorded
+      - name: total_mileage
+        description: Total mileage of the vehicle
+      - name: total_distance_traveled
+        description: Total distance traveled since first reading
+      - name: avg_fuel_level
+        description: Average fuel level percentage
+      - name: avg_battery_voltage
+        description: Average battery voltage
+      - name: last_latitude
+        description: Last known latitude
+      - name: last_longitude
+        description: Last known longitude
+      - name: last_reading_timestamp
+        description: Timestamp of most recent telemetry reading
+      - name: total_readings
+        description: Total number of telemetry readings for this vehicle
+      - name: updated_at
+        description: Timestamp when this record was last updated

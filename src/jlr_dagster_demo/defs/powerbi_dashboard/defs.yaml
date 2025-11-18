@@ -1,0 +1,8 @@
+type: jlr_dagster_demo.components.PowerBIDataset
+
+attributes:
+  workspace_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  dataset_id: "12345678-90ab-cdef-1234-567890abcdef"
+  report_name: "JLR Vehicle Fleet Dashboard"
+  demo_mode: true
+  asset_key: "power_bi_vehicle_dashboard"
